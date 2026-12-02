@@ -1,0 +1,126 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap");
+
+.site-footer {
+  font-family: "Montserrat", sans-serif;
+  color: #111;
+  padding-top: 22px;
+}
+
+/* Subscribe band */
+.subscribe-band {
+  background: #6dbbf2;
+  min-height: 83px;
+  padding: 0 63px 0 70px;
+  gap: 44px;
+}
+
+.subscribe-text {
+  color: #fff;
+  font-size: 17px;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.subscribe-form {
+  flex: 1;
+  height: 37px;
+}
+
+.subscribe-input {
+  background: #f9f9f9;
+  border: 0;
+  border-radius: 0;
+  font-size: 11px;
+  font-weight: 500;
+  padding-left: 8px;
+  box-shadow: none !important;
+}
+
+.subscribe-input::placeholder {
+  color: #222;
+}
+
+.subscribe-btn {
+  background: #444;
+  color: #fff;
+  border: 0;
+  border-radius: 0 4px 4px 0;
+  width: 132px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.subscribe-btn:hover,
+.subscribe-btn:focus {
+  background: #2f2f2f;
+  color: #fff;
+}
+
+/* Columns */
+.footer-columns {
+  padding: 62px 0 70px;
+  --bs-gutter-x: 0;
+}
+
+.footer-title {
+  font-size: 14px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  margin-bottom: 20px;
+}
+
+.footer-text {
+  font-size: 11px;
+  line-height: 1.4;
+  max-width: 215px;
+  margin: 0;
+}
+
+.footer-link {
+  display: inline-block;
+  color: #111;
+  font-size: 11px;
+  line-height: 21px;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer-link:hover {
+  color: #6dbbf2;
+}
+
+.footer-columns li {
+  margin-bottom: 0;
+}
+
+/* Copyright */
+.copyright-bar {
+  background: #f7f7f7;
+  font-size: 11px;
+  padding: 14px 0 12px;
+  letter-spacing: 0.02em;
+}
+
+/* Back to top */
+.back-to-top {
+  position: fixed;
+  right: 50px;
+  bottom: 50px;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: #6dbbf2;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.85;
+  transition: opacity 0.2s;
+}
+
+.back-to-top:hover {
+  opacity: 1;
+}
