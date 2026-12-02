@@ -32,7 +32,7 @@ function Header() {
 
       <div className="container">
 
-        {/* Top Bar */}
+       
         <div className="top-bar d-flex justify-content-between align-items-center">
 
           <span className="top-text">

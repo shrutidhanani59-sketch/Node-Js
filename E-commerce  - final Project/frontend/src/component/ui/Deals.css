@@ -1,0 +1,109 @@
+.deals-heading {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 600;
+  letter-spacing: 2px;
+  position: relative;
+}
+
+/* blue dots on both sides of the heading */
+.deals-heading::before,
+.deals-heading::after {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #62b5f2;
+  vertical-align: middle;
+  margin: 0 150px;
+}
+
+.deals-viewport {
+  overflow: hidden;
+  margin: 0 -15px;
+}
+
+.deals-track {
+  display: flex;
+  transition: transform 0.5s ease;
+}
+
+.deals-item {
+  padding: 0 15px;
+}
+
+.deal-img-box {
+  background: #f5f5f5;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+}
+
+.deal-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.deal-title {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 300;
+  color: #333;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.deal-price {
+  font-family: "Montserrat", sans-serif;
+  color: #111;
+}
+
+.old-price {
+  color: #999;
+  text-decoration: line-through;
+}
+
+.choose-variant {
+  font-family: "Montserrat", sans-serif;
+  cursor: pointer;
+}
+
+.deal-actions {
+  cursor: pointer;
+}
+
+.deals-arrow {
+  position: absolute;
+  top: 40%;
+  z-index: 5;
+  border: none;
+  background: transparent;
+  font-size: 1.2rem;
+  color: #111;
+  padding: 4px;
+}
+
+.deals-arrow.left {
+  left: -30px;
+}
+
+.deals-arrow.right {
+  right: -30px;
+}
+
+.deals-arrow:hover {
+  color: #62b5f2;
+}
+
+@media (max-width: 767px) {
+  .deals-heading::before,
+  .deals-heading::after {
+    margin: 0 20px;
+  }
+  .deals-arrow.left {
+    left: -10px;
+  }
+  .deals-arrow.right {
+    right: -10px;
+  }
+}

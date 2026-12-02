@@ -1,0 +1,54 @@
+.cat-img {
+  width: 242px;
+  height: 242px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.cat-links {
+  font-family: "Montserrat", sans-serif;
+}
+
+.cat-links li {
+  line-height: 29px;
+}
+
+.cat-link {
+  color: #222;
+  text-decoration: none;
+  font-size: 1rem;
+  transition: color 0.2s;
+}
+
+.cat-link:hover {
+  color: #62b5f2;
+}
+
+.see-all {
+  display: inline-block;
+  margin-top: 12px;
+  color: #222;
+  text-decoration: none;
+  border-bottom: 1px solid #222;
+}
+
+.see-all:hover {
+  color: #62b5f2;
+  border-color: #62b5f2;
+}
+
+.cat-btn {
+  background-color: #6bb9f5;
+  border-color: #6bb9f5;
+  letter-spacing: 1px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-radius: 2px;
+}
+
+@media (max-width: 575px) {
+  .cat-img {
+    width: 120px;
+    height: 120px;
+  }
+}

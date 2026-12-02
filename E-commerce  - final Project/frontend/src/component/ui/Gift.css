@@ -1,0 +1,118 @@
+.gift-heading {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 700;
+  letter-spacing: 2px;
+  font-size: 0.8rem;
+}
+
+/* small blue dots on both sides of the heading */
+.gift-heading::before,
+.gift-heading::after {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #62b5f2;
+  vertical-align: middle;
+  margin: 0 12px;
+}
+
+.gift-grid {
+  display: grid;
+  grid-template-columns: 410fr 302fr 519fr;
+  grid-template-rows: 303px 302px;
+  gap: 24px;
+}
+
+.gift-tile {
+  position: relative;
+  display: block;
+  background-color: #eee;
+  background-size: cover;
+  background-position: center;
+  text-decoration: none;
+  overflow: hidden;
+}
+
+.tile-beauty {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.tile-summer {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.tile-electronics {
+  grid-column: 1 / span 2;
+  grid-row: 2;
+}
+
+.tile-baby {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+}
+
+/* white label box at the bottom of each tile */
+.gift-label {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: 0;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  color: #000;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 600;
+  font-size: 1rem;
+  text-align: center;
+  transition: color 0.2s;
+}
+
+.gift-tile:hover .gift-label {
+  color: #62b5f2;
+}
+
+/* baby tile: full-width black label */
+.gift-label.dark {
+  left: 0;
+  right: 0;
+  background: #000;
+  color: #fff;
+}
+
+.gift-tile:hover .gift-label.dark {
+  color: #62b5f2;
+}
+
+/* tablet: 2 columns */
+@media (max-width: 991px) {
+  .gift-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 260px 260px 420px;
+  }
+  .tile-beauty { grid-column: 1; grid-row: 1; }
+  .tile-summer { grid-column: 2; grid-row: 1; }
+  .tile-electronics { grid-column: 1 / span 2; grid-row: 2; }
+  .tile-baby { grid-column: 1 / span 2; grid-row: 3; }
+}
+
+/* mobile: 1 column */
+@media (max-width: 575px) {
+  .gift-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(3, 260px) 380px;
+  }
+  .tile-beauty,
+  .tile-summer,
+  .tile-electronics,
+  .tile-baby {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
