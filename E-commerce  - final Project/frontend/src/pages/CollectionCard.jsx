@@ -1,13 +1,37 @@
-// src/pages/CollectionCard.jsx
 import { useMemo, useState, useEffect } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
-import "bootstrap/dist/css/bootstrap.min.css";
-import "bootstrap-icons/font/bootstrap-icons.css"; // npm i bootstrap-icons
+import { Link, useParams } from "react-router-dom";
+// import "bootstrap/dist/css/bootstrap.min.css";
+// import "bootstrap-icons/font/bootstrap-icons.css"; // npm i bootstrap-icons
 import "../component/ui/collection.css";
 
-import { CATEGORIES, SIZES, COLORS, createSlug } from "../data/constants";
-
 const FALLBACK = "https://placehold.co/500x500/f4f4f4/999999?text=No+Image";
+
+const CATEGORIES = [
+  { title: "Clothing and Accessories", slug: "clothing-and-accessories" },
+  { title: "Computers and Printers",   slug: "computers-and-printers" },
+  { title: "Food and Gift Baskets",    slug: "food-and-gift-baskets" },
+  { title: "Furniture",                slug: "furniture" },
+  { title: "Gift Cards and Tickets",   slug: "gift-cards-and-tickets" },
+  { title: "Goods for Children",       slug: "goods-for-children" },
+  { title: "Health and Beauty",        slug: "health-and-beauty" },
+  { title: "Home and Decor",           slug: "home-and-decor" },
+  { title: "Jewelry",                  slug: "jewelry" },
+  { title: "Office Products",          slug: "office-products" },
+  { title: "Pet Supplies",             slug: "pet-supplies" },
+  { title: "Sale",                     slug: "sale" },
+  { title: "Sport and Fitness",        slug: "sport-and-fitness" },
+];
+
+const SIZES = ["XS", "S", "M", "L", "XL"];
+
+const COLORS = [
+  { name: "Black", hex: "#111111" },
+  { name: "White", hex: "#ffffff" },
+  { name: "Red", hex: "#d9534f" },
+  { name: "Blue", hex: "#337ab7" },
+  { name: "Green", hex: "#5cb85c" },
+  { name: "Yellow", hex: "#f0ad4e" },
+];
 
 const money = (n) => `$${Number(n).toFixed(2)}`;
 
@@ -21,15 +45,14 @@ function Price({ p }) {
   );
 }
 
-function ProductCard({ p, list, onOpen }) {
+function ProductCard({ p, list }) {
   return (
     <div className={list ? "col-12 mb-4" : "col-12 col-sm-6 col-lg-4 mb-4"}>
-      <div
-        className={`cp-product ${list ? "cp-product-list" : ""}`}
-        role="button"
-        tabIndex={0}
-        onClick={() => onOpen(p.id)}
-        onKeyDown={(e) => e.key === "Enter" && onOpen(p.id)}
+      <Link
+        to={`/product/${p.id}`}
+        className={`cp-product d-block text-decoration-none text-reset ${
+          list ? "cp-product-list" : ""
+        }`}
       >
         <div className="cp-product-img">
           <img
@@ -48,19 +71,18 @@ function ProductCard({ p, list, onOpen }) {
           <Price p={p} />
           {p.unavailable && <small className="text-muted">Unavailable</small>}
         </div>
-      </div>
+      </Link>
     </div>
   );
 }
 
-export default function CollectionCard({ data }) {
-  const navigate = useNavigate();
+export default function CollectionCard({ data , title }) {
   const { category } = useParams();
 
   const products = data?.[category] || [];
 
   const categoryTitle =
-    CATEGORIES.find((c) => createSlug(c) === category) || "Collection";
+    CATEGORIES.find((c) => c.slug === category)?.title || "Collection";
 
   const sidebarProducts = products.slice(0, 3);
 
@@ -71,14 +93,14 @@ export default function CollectionCard({ data }) {
   const [size, setSize] = useState(null);
   const [color, setColor] = useState(null);
 
-  // reset filters when the category changes
+  // category badle tyare filters reset
   useEffect(() => {
     setSize(null);
     setColor(null);
     window.scrollTo(0, 0);
   }, [category]);
 
-  // go back to page 1 when something changes
+  // kai pan change thay to page 1 par
   useEffect(() => {
     setPage(1);
   }, [category, sort, perPage, size, color]);
@@ -102,8 +124,6 @@ export default function CollectionCard({ data }) {
   const start = (page - 1) * perPage;
   const visible = filtered.slice(start, start + perPage);
 
-  const openProduct = (id) => navigate(`/product/${id}`);
-
   return (
     <div className="container py-4 cp">
       <div className="row">
@@ -113,12 +133,12 @@ export default function CollectionCard({ data }) {
 
           <ul className="list-unstyled cp-cats">
             {CATEGORIES.map((c) => (
-              <li key={c}>
+              <li key={c.slug}>
                 <Link
-                  to={`/collection/${createSlug(c)}`}
-                  className={createSlug(c) === category ? "active" : ""}
+                  to={`/collection/${c.slug}`}
+                  className={c.slug === category ? "active" : ""}
                 >
-                  {c}
+                  {c.title}
                 </Link>
               </li>
             ))}
@@ -181,12 +201,9 @@ export default function CollectionCard({ data }) {
               <div>
                 <div className="cp-mini-name">{p.title}</div>
                 <Price p={p} />
-                <button
-                  className="btn btn-sm cp-view"
-                  onClick={() => openProduct(p.id)}
-                >
+                <Link to={`/product/${p.id}`} className="btn btn-sm cp-view">
                   VIEW
-                </button>
+                </Link>
               </div>
             </div>
           ))}
@@ -247,12 +264,7 @@ export default function CollectionCard({ data }) {
 
           <div className="row">
             {visible.map((p) => (
-              <ProductCard
-                key={p.id}
-                p={p}
-                list={view === "list"}
-                onOpen={openProduct}
-              />
+              <ProductCard key={p.id} p={p} list={view === "list"} />
             ))}
 
             {visible.length === 0 && (

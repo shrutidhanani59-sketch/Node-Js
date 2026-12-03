@@ -1,53 +1,104 @@
-import { useNavigate } from "react-router-dom";
+
+import { Link } from "react-router-dom";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "../component/ui/collection.css";
-
-// Image is picked by title. `lock` keeps the same photo on every reload.
-// To use your own photos, set image to e.g. "/images/furniture.jpg".
-const img = (keywords, lock) =>
-  `https://loremflickr.com/500/500/${keywords}?lock=${lock}`;
 
 const FALLBACK = "https://placehold.co/500x500/f4f4f4/999999?text=No+Image";
 
 const categories = [
-  { title: "Clothing and Accessories", count: 10, image: img("fleece,pullover", 1) },
-  { title: "Computers and Printers",   count: 10, image: img("laptop,printer", 2) },
-  { title: "Food and Gift Baskets",    count: 9,  image: img("gift,basket,chocolate", 3) },
-  { title: "Furniture",                count: 10, image: img("leather,handbag", 4) },
-  { title: "Gift Cards and Tickets",   count: 10, image: img("fruit,giftbox", 5) },
-  { title: "Goods for Children",       count: 10, image: img("baby,bodysuit", 6) },
-  { title: "Health and Beauty",        count: 9,  image: img("baby,skincare", 7) },
-  { title: "Home and Decor",           count: 10, image: img("homedecor", 8) },
-  { title: "Jewelry",                  count: 10, image: img("cufflinks,jewelry", 9) },
-  { title: "Office Products",          count: 9,  image: img("whiskey,bottle", 10) },
-  { title: "Pet Supplies",             count: 9,  image: img("pet,supplies", 11) },
-  { title: "Sale",                     count: 10, image: img("shopping,sale", 12) },
-  { title: "Sport and Fitness",        count: 10, image: img("fitness,gym", 13) },
+  {
+    title: "Clothing and Accessories",
+    slug: "clothing-and-accessories",
+    count: 10,
+    img: "https://images.meesho.com/images/products/759034436/z05we_512.webp?width=512"
+  },
+  {
+    title: "Computers and Printers",
+    slug: "computers-and-printers",
+    count: 10,
+    img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTmCDIz0wrNMpDB0U3xZNmFC7gnxZTONl1uReCfx0A7Fvoy90xDePNgMV4&s=10"
+  },
+  {
+    title: "Food and Gift Baskets",
+    slug: "food-and-gift-baskets",
+    count: 9,
+    img: "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=500"
+  },
+  {
+    title: "Furniture",
+    slug: "furniture",
+    count: 10,
+    img: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=500"
+  },
+  {
+    title: "Gift Cards and Tickets",
+    slug: "gift-cards-and-tickets",
+    count: 10,
+    img: "https://images.unsplash.com/photo-1512909006721-3d6018887383?w=500"
+  },
+  {
+    title: "Goods for Children",
+    slug: "goods-for-children",
+    count: 10,
+    img: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=500"
+  },
+  {
+    title: "Health and Beauty",
+    slug: "health-and-beauty",
+    count: 9,
+    img: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=500"
+  },
+  {
+    title: "Home and Decor",
+    slug: "home-and-decor",
+    count: 10,
+    img: "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=500"
+  },
+  {
+    title: "Jewelry",
+    slug: "jewelry",
+    count: 10,
+    img: "https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=500"
+  },
+  {
+    title: "Office Products",
+    slug: "office-products",
+    count: 9,
+    img: "https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?w=500"
+  },
+  {
+    title: "Pet Supplies",
+    slug: "pet-supplies",
+    count: 9,
+    img: "https://images.unsplash.com/photo-1450778869180-41d0601e046e?w=500"
+  },
+  {
+    title: "Sale",
+    slug: "sale",
+    count: 10,
+    img: "https://images.unsplash.com/photo-1607082349566-187342175e2f?w=500"
+  },
+  {
+    title: "Sport and Fitness",
+    slug: "sport-and-fitness",
+    count: 10,
+    img: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=500"
+  }
 ];
 
 export default function Collection() {
-  const navigate = useNavigate();
-
-  const handleClick = (title) =>
-    navigate(`/collection?category=${encodeURIComponent(title)}`);
-
   return (
     <div className="container py-4">
       <div className="row">
-        {categories.map(({ title, count, image }) => (
-          <div className="col-6 col-md-4 col-lg-3 mb-4" key={title}>
-            <div
-              className="category-card"
-              role="button"
-              tabIndex={0}
-              onClick={() => handleClick(title)}
-              onKeyDown={(e) =>
-                (e.key === "Enter" || e.key === " ") && handleClick(title)
-              }
+        {categories.map(({ title, slug, count, img }) => (
+          <div className="col-6 col-md-4 col-lg-3 mb-4" key={slug}>
+            <Link
+              to={`/collection/${slug}`}
+              className="category-card d-block text-decoration-none text-reset"
             >
               <div className="category-img-wrap">
                 <img
-                  src={image}
+                  src={img}
                   alt={title}
                   loading="lazy"
                   onError={(e) => {
@@ -56,9 +107,12 @@ export default function Collection() {
                   }}
                 />
               </div>
+
               <h6 className="category-title">{title}</h6>
-              <small className="category-count">{count} products</small>
-            </div>
+              <small className="category-count">
+                {count} products
+              </small>
+            </Link>
           </div>
         ))}
       </div>

@@ -1,0 +1,81 @@
+.ab { max-width: 1000px; }
+
+.ab-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-bottom: 24px;
+}
+
+.ab-section { margin-bottom: 28px; }
+
+.ab-heading {
+  font-size: 13px;
+  font-weight: 400;
+  padding-bottom: 8px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.ab-text {
+  font-size: 10px;
+  line-height: 1.7;
+  color: #333;
+}
+
+/* store events */
+.ab-event { color: #000; text-decoration: none; }
+.ab-circle {
+  width: 66px;
+  height: 66px;
+  border: 1.5px solid #000;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  margin-bottom: 14px;
+  transition: all 0.25s;
+}
+.ab-event:hover .ab-circle { background: #6cb9f0; border-color: #6cb9f0; color: #fff; }
+.ab-event-title { font-size: 11px; }
+
+/* team */
+.ab-member { cursor: pointer; }
+.ab-photo { overflow: hidden; width: 135px; max-width: 100%; }
+.ab-photo img {
+  width: 135px;
+  max-width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s;
+}
+.ab-member:hover .ab-photo img { transform: scale(1.06); }
+.ab-member-name { font-size: 11px; margin-top: 10px; }
+.ab-member:hover .ab-member-name { color: #6cb9f0; }
+
+/* testimonials */
+.ab-quote {
+  border-left: 1px solid #ddd;
+  padding: 4px 0 4px 10px;
+  margin-bottom: 18px;
+}
+.ab-author { font-size: 9px; }
+
+/* modal */
+.ab-modal { position: relative; border-radius: 0; overflow: hidden; }
+.ab-modal img { width: 100%; max-height: 340px; object-fit: cover; }
+.ab-modal-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  cursor: pointer;
+}
+.ab-modal-close:hover { background: #6cb9f0; color: #fff; }

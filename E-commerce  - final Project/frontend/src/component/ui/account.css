@@ -1,0 +1,64 @@
+.acc { max-width: 1280px; }
+
+.acc-title {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.acc-card {
+  border: 1px solid #f0f0f0;
+  border-top: 1px solid #000;
+  padding: 24px;
+  background: #fff;
+}
+
+.acc-small { font-size: 11px; color: #222; }
+.acc-lead { font-size: 15px; font-weight: 400; }
+
+.acc-list li { font-size: 13px; margin-bottom: 6px; }
+
+.acc-label { font-size: 13px; color: #777; margin-bottom: 4px; }
+
+.acc-input {
+  background: #f7f7f7;
+  border: 0;
+  border-radius: 0;
+  height: 34px;
+  font-size: 13px;
+  box-shadow: none !important;
+}
+
+.acc-btn {
+  background: #6cb9f0;
+  color: #fff;
+  border: 0;
+  border-radius: 0;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.acc-btn:hover { background: #4aa5e6; }
+
+.acc-link {
+  font-size: 13px;
+  color: #222;
+  text-decoration: none;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+.acc-link:hover { text-decoration: underline; }
+
+.acc-close {
+  background: none;
+  border: 0;
+  font-size: 12px;
+  color: #222;
+  cursor: pointer;
+}
+.acc-close:hover { opacity: 0.6; }
