@@ -10,6 +10,7 @@ import Blog from "./pages/Blog"
 import About from "./pages/About"
 import Catalog from "./pages/Catalog"
 import Sale from "./pages/Sale"
+import Addproduct from "../src/admin/pages/Addproduct"
 
 import { Route , Routes } from "react-router-dom"
 
@@ -191,6 +192,7 @@ console.log(product);
   <Route path="/about-us" element={<About />} />
   <Route path="/catalog" element={<Catalog />} />
   <Route path="/sale" element={<Sale />} />
+  <Route path="/addproduct" element={<Addproduct />} />
 
   <Route  path="/collection/:category" element={<CollectionCard data={product} />} />
 </Routes>

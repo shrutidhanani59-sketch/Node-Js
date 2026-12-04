@@ -1,0 +1,70 @@
+import "../component/ui/Addproduct.css";
+
+function Addproduct() {
+  return (
+    <div className="ap-page">
+      <div className="ap-card">
+        <h1 className="ap-title">Add Product</h1>
+        <p className="ap-subtitle">Fill in the details below to add a new product.</p>
+
+        <form className="ap-form">
+          <div className="ap-field">
+            <label htmlFor="productName">Product Name</label>
+            <input
+              id="productName"
+              type="text"
+              name="productName"
+              placeholder="e.g. iPhone 15"
+            />
+          </div>
+
+          <div className="ap-row">
+            <div className="ap-field">
+              <label htmlFor="stock">Stock</label>
+              <input
+                id="stock"
+                type="number"
+                name="stock"
+                min="0"
+                placeholder="e.g. 25"
+              />
+            </div>
+
+            <div className="ap-field">
+              <label htmlFor="price">Price (₹)</label>
+              <input
+                id="price"
+                type="number"
+                name="price"
+                min="0"
+                placeholder="e.g. 49999"
+              />
+            </div>
+          </div>
+
+          <div className="ap-field">
+            <label htmlFor="image">Image URL</label>
+            <input
+              id="image"
+              type="text"
+              name="image"
+              placeholder="https://example.com/image.jpg"
+            />
+          </div>
+
+          <div className="ap-field">
+            <label htmlFor="category">Category</label>
+            <select id="category" name="category">
+              <option>Mobile</option>
+              <option>Laptop</option>
+            </select>
+          </div>
+
+          <input className="ap-submit" type="submit" value="Add Product" />
+        </form>
+      </div>
+    </div>
+  );
+}
+
+export default Addproduct;
