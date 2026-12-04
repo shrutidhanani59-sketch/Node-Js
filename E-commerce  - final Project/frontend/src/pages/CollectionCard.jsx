@@ -1,25 +1,25 @@
 import { useMemo, useState, useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
-// import "bootstrap/dist/css/bootstrap.min.css";
-// import "bootstrap-icons/font/bootstrap-icons.css"; // npm i bootstrap-icons
+
 import "../component/ui/collection.css";
 
-const FALLBACK = "https://placehold.co/500x500/f4f4f4/999999?text=No+Image";
+const FALLBACK =
+  "https://placehold.co/500x500/f4f4f4/999999?text=No+Image";
 
 const CATEGORIES = [
   { title: "Clothing and Accessories", slug: "clothing-and-accessories" },
-  { title: "Computers and Printers",   slug: "computers-and-printers" },
-  { title: "Food and Gift Baskets",    slug: "food-and-gift-baskets" },
-  { title: "Furniture",                slug: "furniture" },
-  { title: "Gift Cards and Tickets",   slug: "gift-cards-and-tickets" },
-  { title: "Goods for Children",       slug: "goods-for-children" },
-  { title: "Health and Beauty",        slug: "health-and-beauty" },
-  { title: "Home and Decor",           slug: "home-and-decor" },
-  { title: "Jewelry",                  slug: "jewelry" },
-  { title: "Office Products",          slug: "office-products" },
-  { title: "Pet Supplies",             slug: "pet-supplies" },
-  { title: "Sale",                     slug: "sale" },
-  { title: "Sport and Fitness",        slug: "sport-and-fitness" },
+  { title: "Computers and Printers", slug: "computers-and-printers" },
+  { title: "Food and Gift Baskets", slug: "food-and-gift-baskets" },
+  { title: "Furniture", slug: "furniture" },
+  { title: "Gift Cards and Tickets", slug: "gift-cards-and-tickets" },
+  { title: "Goods for Children", slug: "goods-for-children" },
+  { title: "Health and Beauty", slug: "health-and-beauty" },
+  { title: "Home and Decor", slug: "home-and-decor" },
+  { title: "Jewelry", slug: "jewelry" },
+  { title: "Office Products", slug: "office-products" },
+  { title: "Pet Supplies", slug: "pet-supplies" },
+  { title: "Sale", slug: "sale" },
+  { title: "Sport and Fitness", slug: "sport-and-fitness" },
 ];
 
 const SIZES = ["XS", "S", "M", "L", "XL"];
@@ -38,8 +38,12 @@ const money = (n) => `$${Number(n).toFixed(2)}`;
 function Price({ p }) {
   return (
     <div className="cp-price">
-      {p.oldPrice && <del className="text-muted me-1">{money(p.oldPrice)}</del>}
+      {p.oldPrice && (
+        <del className="text-muted me-1">{money(p.oldPrice)}</del>
+      )}
+
       {money(p.price)}
+
       {p.maxPrice && <> – {money(p.maxPrice)}</>}
     </div>
   );
@@ -47,7 +51,11 @@ function Price({ p }) {
 
 function ProductCard({ p, list }) {
   return (
-    <div className={list ? "col-12 mb-4" : "col-12 col-sm-6 col-lg-4 mb-4"}>
+    <div
+      className={
+        list ? "col-12 mb-4" : "col-12 col-sm-6 col-lg-4 mb-4"
+      }
+    >
       <Link
         to={`/product/${p.id}`}
         className={`cp-product d-block text-decoration-none text-reset ${
@@ -56,7 +64,7 @@ function ProductCard({ p, list }) {
       >
         <div className="cp-product-img">
           <img
-            src={p.image}
+            src={p.image || FALLBACK}
             alt={p.title}
             loading="lazy"
             onError={(e) => {
@@ -68,15 +76,19 @@ function ProductCard({ p, list }) {
 
         <div className="cp-product-info">
           <div className="cp-product-name">{p.title}</div>
+
           <Price p={p} />
-          {p.unavailable && <small className="text-muted">Unavailable</small>}
+
+          {p.unavailable && (
+            <small className="text-muted">Unavailable</small>
+          )}
         </div>
       </Link>
     </div>
   );
 }
 
-export default function CollectionCard({ data , title }) {
+export default function CollectionCard({ data }) {
   const { category } = useParams();
 
   const products = data?.[category] || [];
@@ -93,17 +105,16 @@ export default function CollectionCard({ data , title }) {
   const [size, setSize] = useState(null);
   const [color, setColor] = useState(null);
 
-  // category badle tyare filters reset
   useEffect(() => {
     setSize(null);
     setColor(null);
+    setPage(1);
     window.scrollTo(0, 0);
   }, [category]);
 
-  // kai pan change thay to page 1 par
   useEffect(() => {
     setPage(1);
-  }, [category, sort, perPage, size, color]);
+  }, [sort, perPage, size, color]);
 
   const filtered = useMemo(() => {
     let list = products.filter(
@@ -112,16 +123,30 @@ export default function CollectionCard({ data , title }) {
         (!color || (p.colors || []).includes(color))
     );
 
-    if (sort === "low") list = [...list].sort((a, b) => a.price - b.price);
-    if (sort === "high") list = [...list].sort((a, b) => b.price - a.price);
-    if (sort === "name")
-      list = [...list].sort((a, b) => a.title.localeCompare(b.title));
+    if (sort === "low") {
+      list = [...list].sort((a, b) => a.price - b.price);
+    }
+
+    if (sort === "high") {
+      list = [...list].sort((a, b) => b.price - a.price);
+    }
+
+    if (sort === "name") {
+      list = [...list].sort((a, b) =>
+        a.title.localeCompare(b.title)
+      );
+    }
 
     return list;
   }, [products, size, color, sort]);
 
-  const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
+  const totalPages = Math.max(
+    1,
+    Math.ceil(filtered.length / perPage)
+  );
+
   const start = (page - 1) * perPage;
+
   const visible = filtered.slice(start, start + perPage);
 
   return (
@@ -144,11 +169,14 @@ export default function CollectionCard({ data , title }) {
             ))}
           </ul>
 
+          {/* SIZE FILTER */}
           <h6 className="cp-heading mt-5">SIZE</h6>
+
           <div className="d-flex gap-2 flex-wrap">
             {SIZES.map((s) => (
               <button
                 key={s}
+                type="button"
                 className={`cp-chip ${size === s ? "on" : ""}`}
                 onClick={() => setSize(size === s ? null : s)}
               >
@@ -157,29 +185,38 @@ export default function CollectionCard({ data , title }) {
             ))}
           </div>
 
+          {/* COLOR FILTER */}
           <h6 className="cp-heading mt-5">COLOR</h6>
+
           <div className="d-flex gap-2 flex-wrap">
             {COLORS.map((c) => (
               <button
                 key={c.name}
+                type="button"
                 aria-label={c.name}
                 title={c.name}
-                className={`cp-swatch ${color === c.name ? "on" : ""}`}
+                className={`cp-swatch ${
+                  color === c.name ? "on" : ""
+                }`}
                 style={{ background: c.hex }}
-                onClick={() => setColor(color === c.name ? null : c.name)}
+                onClick={() =>
+                  setColor(color === c.name ? null : c.name)
+                }
               />
             ))}
           </div>
 
+          {/* BANNER */}
           <div className="cp-banner mt-5">
             <img
               src="https://loremflickr.com/500/500/yellow,highheels?lock=77"
-              alt="New collection of fashion clothes"
+              alt="New collection"
               onError={(e) => {
                 e.currentTarget.onerror = null;
                 e.currentTarget.src = FALLBACK;
               }}
             />
+
             <span>
               NEW COLLECTION
               <br />
@@ -187,21 +224,29 @@ export default function CollectionCard({ data , title }) {
             </span>
           </div>
 
+          {/* SIDEBAR PRODUCTS */}
           <h6 className="cp-heading mt-4">PRODUCTS</h6>
+
           {sidebarProducts.map((p) => (
             <div className="cp-mini" key={p.id}>
               <img
-                src={p.image}
+                src={p.image || FALLBACK}
                 alt={p.title}
                 onError={(e) => {
                   e.currentTarget.onerror = null;
                   e.currentTarget.src = FALLBACK;
                 }}
               />
+
               <div>
                 <div className="cp-mini-name">{p.title}</div>
+
                 <Price p={p} />
-                <Link to={`/product/${p.id}`} className="btn btn-sm cp-view">
+
+                <Link
+                  to={`/product/${p.id}`}
+                  className="btn btn-sm cp-view"
+                >
                   VIEW
                 </Link>
               </div>
@@ -209,16 +254,20 @@ export default function CollectionCard({ data , title }) {
           ))}
         </aside>
 
-        {/* MAIN */}
+        {/* MAIN CONTENT */}
         <main className="col-lg-9">
           <h5 className="cp-title text-center text-uppercase">
             {categoryTitle}
           </h5>
 
+          {/* TOOLBAR */}
           <div className="cp-toolbar">
             <div className="d-flex align-items-center gap-2 flex-wrap">
               <button
-                className={`cp-view-btn ${view === "grid" ? "on" : ""}`}
+                type="button"
+                className={`cp-view-btn ${
+                  view === "grid" ? "on" : ""
+                }`}
                 onClick={() => setView("grid")}
                 aria-label="Grid view"
               >
@@ -226,14 +275,20 @@ export default function CollectionCard({ data , title }) {
               </button>
 
               <button
-                className={`cp-view-btn ${view === "list" ? "on" : ""}`}
+                type="button"
+                className={`cp-view-btn ${
+                  view === "list" ? "on" : ""
+                }`}
                 onClick={() => setView("list")}
                 aria-label="List view"
               >
                 <i className="bi bi-list-ul" />
               </button>
 
-              <label className="ms-2 small text-muted">Sort by:</label>
+              <label className="ms-2 small text-muted">
+                Sort by:
+              </label>
+
               <select
                 className="form-select form-select-sm w-auto"
                 value={sort}
@@ -250,6 +305,7 @@ export default function CollectionCard({ data , title }) {
               <span>{filtered.length} items</span>
 
               <label className="ms-2 text-muted">Show:</label>
+
               <select
                 className="form-select form-select-sm w-auto"
                 value={perPage}
@@ -262,16 +318,24 @@ export default function CollectionCard({ data , title }) {
             </div>
           </div>
 
+          {/* PRODUCT GRID */}
           <div className="row">
             {visible.map((p) => (
-              <ProductCard key={p.id} p={p} list={view === "list"} />
+              <ProductCard
+                key={p.id}
+                p={p}
+                list={view === "list"}
+              />
             ))}
 
             {visible.length === 0 && (
-              <p className="text-center text-muted py-5">No products found.</p>
+              <p className="text-center text-muted py-5">
+                No products found.
+              </p>
             )}
           </div>
 
+          {/* PAGINATION */}
           <div className="cp-pager">
             <span>
               {filtered.length ? start + 1 : 0}
@@ -282,12 +346,17 @@ export default function CollectionCard({ data , title }) {
             </span>
 
             <div className="d-flex gap-3 flex-wrap">
-              <button disabled={page === 1} onClick={() => setPage(page - 1)}>
+              <button
+                type="button"
+                disabled={page === 1}
+                onClick={() => setPage(page - 1)}
+              >
                 ‹ Previous
               </button>
 
               {Array.from({ length: totalPages }, (_, i) => (
                 <button
+                  type="button"
                   key={i}
                   className={page === i + 1 ? "fw-bold" : ""}
                   onClick={() => setPage(i + 1)}
@@ -297,6 +366,7 @@ export default function CollectionCard({ data , title }) {
               ))}
 
               <button
+                type="button"
                 disabled={page === totalPages}
                 onClick={() => setPage(page + 1)}
               >

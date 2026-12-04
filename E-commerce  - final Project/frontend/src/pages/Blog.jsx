@@ -166,7 +166,7 @@ export default function Blog() {
                   </Link>
                 </div>
 
-                <Link to={`/blog/${p.id}`} className="blog-btn">
+                <Link  className="blog-btn">
                   Read more
                 </Link>
               </div>

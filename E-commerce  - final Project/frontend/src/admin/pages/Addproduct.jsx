@@ -1,4 +1,4 @@
-import "../component/ui/Addproduct.css";
+import "../../component/ui/Addproduct.css";
 
 function Addproduct() {
   return (

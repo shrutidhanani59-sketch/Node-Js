@@ -120,7 +120,7 @@ export default function About() {
         <div className="row text-center">
           {EVENTS.map((e) => (
             <div className="col-md-4 mb-4" key={e.id}>
-              <Link to={e.to} className="ab-event d-block">
+              <Link  className="ab-event d-block">
                 <span className="ab-circle">{e.icon}</span>
                 <div className="ab-event-title">{e.title}</div>
               </Link>

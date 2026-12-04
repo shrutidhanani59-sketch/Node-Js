@@ -31,7 +31,7 @@ const COLORS = [
   { name: "Blue", hex: "#4455d6" },
 ];
 
-const PRODUCTS = [
+export const PRODUCTS = [
   { id: 1, title: "1 Pair Mens Silver Oval Wedding Cufflinks Groom...", price: 7, max: 10, sizes: ["L"], colors: ["Black"], img:"https://images.meesho.com/images/products/1054246303/dnj0r_512.webp?width=512" },
   { id: 2, title: "2.5 inch HD Car LED IR Vehicle DVR Road Dash Vi...", price: 13, sizes: ["XL"], colors: ["Black"], img:"https://images.meesho.com/images/products/1054246303/dnj0r_512.webp?width=512" },
   { id: 3, title: "5 Piece 5.5 9.75 Inches Nesting Mixing Bowl Set", price: 10, max: 14, sizes: ["L", "XL"], colors: ["Beige"], img:"https://images.meesho.com/images/products/1054246303/dnj0r_512.webp?width=512" },
@@ -183,7 +183,7 @@ export default function Products() {
                 <div className="pr-mini-price">
                   {money(p.price)} {p.old && <del>{money(p.old)}</del>}
                 </div>
-                <Link to={`/product/${p.id}`} className="pr-view">
+                <Link to={`/catalog/product/${p.id}`} className="pr-view">
                   View
                 </Link>
               </div>
@@ -246,7 +246,7 @@ export default function Products() {
             {visible.map((p) => (
               <div className={view === "list" ? "col-12 mb-4" : "col-12 col-sm-6 col-lg-4 mb-4"} key={p.id}>
                 <Link
-                  to={`/product/${p.id}`}
+                  to={`/catalog/product/${p.id}`}
                   className={`pr-card d-block ${view === "list" ? "pr-card-list" : ""}`}
                 >
                   <div className="pr-img">
@@ -329,11 +329,11 @@ export default function Products() {
                 <button type="button" className="pr-modal-close" aria-label="Close" onClick={() => setQuick(null)}>
                   <FaTimes />
                 </button>
-                <img src={quick.image} alt={quick.title} onError={onImgError} />
+                <img src={quick.img} alt={quick.title} onError={onImgError} />
                 <div className="p-3">
                   <h6>{quick.title}</h6>
                   <Price p={quick} />
-                  <Link to={`/product/${quick.id}`} className="pr-view d-inline-block mt-2">
+                  <Link to={`/catalog/product/${quick.id}`} className="pr-view d-inline-block mt-2">
                     View product
                   </Link>
                 </div>

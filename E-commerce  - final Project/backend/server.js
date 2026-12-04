@@ -12,8 +12,8 @@ app.use(express.urlencoded({extended:true}));
 mongoose.connect(process.env.MONGODB_URI).then(()=>{
     console.log("DB connect");
     
-}).catch(()=>{
-    console.log("DB ERROR");
+}).catch((err)=>{
+    console.log("DB ERROR", err.message);
     
 });
 

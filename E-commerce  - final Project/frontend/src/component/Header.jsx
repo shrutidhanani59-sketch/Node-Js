@@ -90,21 +90,25 @@ function Header() {
         </div>
 
         {/* Navigation */}
-        <nav className="navigation">
-          <ul className="nav-list">
-            {navItems.map((item) => (
-              <li key={item}>
-                <Link
-                  to={`/${item.toLowerCase().replace(/\s+/g, "-")}`}
-                  className={active === item ? "active" : ""}
-                  onClick={() => setActive(item)}
-                >
-                  {item}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+       <nav className="navigation">
+  <ul className="nav-list">
+    {navItems.map((item) => (
+      <li key={item}>
+        <Link
+          to={
+            item === "Sale"
+              ? "/sale"
+              : `/${item.toLowerCase().replace(/\s+/g, "-")}`
+          }
+          className={active === item ? "active" : ""}
+          onClick={() => setActive(item)}
+        >
+          {item}
+        </Link>
+      </li>
+    ))}
+  </ul>
+</nav>
 
       </div>
     </header>

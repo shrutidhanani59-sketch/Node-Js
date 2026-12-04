@@ -31,25 +31,25 @@ const COLORS = [
   { name: "Blue", hex: "#4455d6" },
 ];
 
-const PRODUCTS = [
-  { id: 1, title: "1 Pair Mens Silver Oval Wedding Cufflinks Groom...", price: 7, max: 10, sizes: ["L"], colors: ["Black"], img:"https://images.meesho.com/images/products/1054246303/dnj0r_512.webp?width=512" },
-  { id: 2, title: "2.5 inch HD Car LED IR Vehicle DVR Road Dash Vi...", price: 13, sizes: ["XL"], colors: ["Black"], img:"https://images.meesho.com/images/products/1054246303/dnj0r_512.webp?width=512" },
-  { id: 3, title: "5 Piece 5.5 9.75 Inches Nesting Mixing Bowl Set", price: 10, max: 14, sizes: ["L", "XL"], colors: ["Beige"],img:"https://images.meesho.com/images/products/1054246303/dnj0r_512.webp?width=512" },
-  { id: 4, title: "Air Jordan Baby infant 3Pcs sets bodysuit layet...", price: 40, old: 219, sizes: ["L"], colors: ["Black"], img:"https://images.meesho.com/images/products/1054246303/dnj0r_512.webp?width=512" },
-  { id: 5, title: "Alexander McQueen 344023BUK0O 2305", price: 299, sizes: ["XL", "XXL"], colors: ["Beige", "Red"], img:"https://images.meesho.com/images/products/1054246303/dnj0r_512.webp?width=512" },
-  { id: 6, title: "Alka seltzer Original Effervescent Tablets 72 C...", price: 6, max: 9, sizes: ["L"], colors: ["Blue"],img:"https://images.meesho.com/images/products/1054246303/dnj0r_512.webp?width=512" },
-  { id: 7, title: "Anne Klein Women's Cap Sleeve Asymmetrical Neck...", price: 129, sizes: ["L", "XL"], colors: ["Beige"], img:"https://images.meesho.com/images/products/1054246303/dnj0r_512.webp?width=512" },
-  { id: 8, title: "Antica Formula Carpano Vermouth 1L", price: 12, max: 14, sizes: ["XL"], colors: ["Red"], img:"https://images.meesho.com/images/products/1054246303/dnj0r_512.webp?width=512" },
-  { id: 9, title: "Burt's Bees Baby Bee Getting Started Gift Set", price: 12, unavailable: true, sizes: ["L"], colors: ["Beige"], img:"https://images.meesho.com/images/products/1054246303/dnj0r_512.webp?width=512" },
-  { id: 10, title: "Classic Leather Wallet for Men", price: 25, old: 40, sizes: ["L"], colors: ["Black"], img:"https://images.meesho.com/images/products/1054246303/dnj0r_512.webp?width=512" },
-  { id: 11, title: "Ceramic Table Lamp with Linen Shade", price: 45, sizes: ["XL"], colors: ["Beige"], img:"https://images.meesho.com/images/products/1054246303/dnj0r_512.webp?width=512" },
-  { id: 12, title: "Wireless Bluetooth Over-Ear Headphones", price: 59, max: 79, sizes: ["XL"], colors: ["Black", "Blue"],img:"https://images.meesho.com/images/products/1054246303/dnj0r_512.webp?width=512" },
-  { id: 13, title: "Women's Running Sneakers Lightweight", price: 35, sizes: ["L", "XL", "XXL"], colors: ["Red", "Blue"], img:"https://images.meesho.com/images/products/1054246303/dnj0r_512.webp?width=512" },
-  { id: 14, title: "Organic Cotton Baby Blanket", price: 18, sizes: ["L"], colors: ["Green"], img:"https://images.meesho.com/images/products/1054246303/dnj0r_512.webp?width=512" },
-  { id: 15, title: "Stainless Steel Water Bottle 750ml", price: 15, max: 20, sizes: ["XL"], colors: ["Green", "Black"], img:"https://images.meesho.com/images/products/1054246303/dnj0r_512.webp?width=512" },
-  { id: 16, title: "Gold Plated Pendant Necklace", price: 22, old: 35, sizes: ["L"], colors: ["Beige"],img:"https://images.meesho.com/images/products/1054246303/dnj0r_512.webp?width=512" },
-  { id: 17, title: "Dog Chew Toy Set 6 Pieces", price: 9, sizes: ["XXL"], colors: ["Red", "Green"], img:"https://images.meesho.com/images/products/1054246303/dnj0r_512.webp?width=512" },
-  { id: 18, title: "Yoga Mat Non-Slip 6mm", price: 20, max: 28, sizes: ["XXL"], colors: ["Blue", "Green"], img:"https://images.meesho.com/images/products/1054246303/dnj0r_512.webp?width=512" },
+export const PRODUCTS = [
+  { id: 1, title: "Men's Premium Cotton Polo T-Shirt", price: 499, max: 799, sizes: ["L"], colors: ["Black"], img:"https://nobero.com/cdn/shop/files/WhatsApp_Image_2024-08-13_at_6.50.45_PM.jpg?v=1768974515" },
+  { id: 2, title: "Men's Casual Slim Fit Denim Jeans", price: 899, sizes: ["XL"], colors: ["Blue"], img:"https://nobero.com/cdn/shop/files/WhatsApp_Image_2024-08-13_at_6.50.45_PM.jpg?v=1768974515" },
+  { id: 3, title: "Women's Oversized Graphic T-Shirt", price: 399, max: 599, sizes: ["L", "XL"], colors: ["White", "Pink"], img:"https://nobero.com/cdn/shop/files/WhatsApp_Image_2024-08-13_at_6.50.45_PM.jpg?v=1768974515" },
+  { id: 4, title: "Men's Premium Hooded Sweatshirt", price: 799, old: 1299, sizes: ["L"], colors: ["Grey"], img:"https://nobero.com/cdn/shop/files/WhatsApp_Image_2024-08-13_at_6.50.45_PM.jpg?v=1768974515" },
+  { id: 5, title: "Women's Elegant Floral Maxi Dress", price: 1499, sizes: ["XL", "XXL"], colors: ["Pink", "Purple"], img:"https://nobero.com/cdn/shop/files/WhatsApp_Image_2024-08-13_at_6.50.45_PM.jpg?v=1768974515" },
+  { id: 6, title: "Men's Classic Round Neck T-Shirt", price: 349, max: 499, sizes: ["L"], colors: ["Navy Blue"], img:"https://nobero.com/cdn/shop/files/WhatsApp_Image_2024-08-13_at_6.50.45_PM.jpg?v=1768974515" },
+  { id: 7, title: "Women's Casual Crop Top", price: 599, sizes: ["L", "XL"], colors: ["Beige", "Black"], img:"https://nobero.com/cdn/shop/files/WhatsApp_Image_2024-08-13_at_6.50.45_PM.jpg?v=1768974515" },
+  { id: 8, title: "Men's Lightweight Summer Shirt", price: 699, max: 999, sizes: ["XL"], colors: ["Green"], img:"https://nobero.com/cdn/shop/files/WhatsApp_Image_2024-08-13_at_6.50.45_PM.jpg?v=1768974515" },
+  { id: 9, title: "Women's Comfortable Jogger Pants", price: 549, unavailable: true, sizes: ["L"], colors: ["Grey"], img:"https://nobero.com/cdn/shop/files/WhatsApp_Image_2024-08-13_at_6.50.45_PM.jpg?v=1768974515" },
+  { id: 10, title: "Men's Classic Regular Fit Jeans", price: 999, old: 1499, sizes: ["L"], colors: ["Dark Blue"], img:"https://nobero.com/cdn/shop/files/WhatsApp_Image_2024-08-13_at_6.50.45_PM.jpg?v=1768974515" },
+  { id: 11, title: "Women's Premium Oversized Hoodie", price: 899, sizes: ["XL"], colors: ["Lavender"], img:"https://nobero.com/cdn/shop/files/WhatsApp_Image_2024-08-13_at_6.50.45_PM.jpg?v=1768974515" },
+  { id: 12, title: "Men's Stylish Zip-Up Jacket", price: 1299, max: 1799, sizes: ["XL"], colors: ["Black", "Olive"], img:"https://nobero.com/cdn/shop/files/WhatsApp_Image_2024-08-13_at_6.50.45_PM.jpg?v=1768974515" },
+  { id: 13, title: "Women's High Waist Wide Leg Trousers", price: 799, sizes: ["L", "XL", "XXL"], colors: ["Cream", "Black"], img:"https://nobero.com/cdn/shop/files/WhatsApp_Image_2024-08-13_at_6.50.45_PM.jpg?v=1768974515" },
+  { id: 14, title: "Unisex Soft Cotton Sweatshirt", price: 699, sizes: ["L"], colors: ["Mint Green"], img:"https://nobero.com/cdn/shop/files/WhatsApp_Image_2024-08-13_at_6.50.45_PM.jpg?v=1768974515" },
+  { id: 15, title: "Men's Relaxed Fit Cargo Pants", price: 899, max: 1199, sizes: ["XL"], colors: ["Olive Green", "Black"], img:"https://nobero.com/cdn/shop/files/WhatsApp_Image_2024-08-13_at_6.50.45_PM.jpg?v=1768974515" },
+  { id: 16, title: "Women's Stylish Ribbed Tank Top", price: 399, old: 599, sizes: ["L"], colors: ["Maroon"], img:"https://nobero.com/cdn/shop/files/WhatsApp_Image_2024-08-13_at_6.50.45_PM.jpg?v=1768974515" },
+  { id: 17, title: "Men's Printed Casual Shorts", price: 499, sizes: ["XXL"], colors: ["Red", "Black"], img:"https://nobero.com/cdn/shop/files/WhatsApp_Image_2024-08-13_at_6.50.45_PM.jpg?v=1768974515" },
+  { id: 18, title: "Unisex Premium Cotton Track Pants", price: 699, max: 999, sizes: ["XXL"], colors: ["Navy Blue", "Grey"], img:"https://nobero.com/cdn/shop/files/WhatsApp_Image_2024-08-13_at_6.50.45_PM.jpg?v=1768974515" },
 ];
 
 const money = (n) => `$${Number(n).toFixed(2)}`;
@@ -183,7 +183,7 @@ export default function Products() {
                 <div className="pr-mini-price">
                   {money(p.price)} {p.old && <del>{money(p.old)}</del>}
                 </div>
-                <Link to={`/product/${p.id}`} className="pr-view">
+                <Link to={`/sale-product/${p.id}`} className="pr-view">
                   View
                 </Link>
               </div>
@@ -246,7 +246,7 @@ export default function Products() {
             {visible.map((p) => (
               <div className={view === "list" ? "col-12 mb-4" : "col-12 col-sm-6 col-lg-4 mb-4"} key={p.id}>
                 <Link
-                  to={`/product/${p.id}`}
+                  to={`/sale-product/${p.id}`}
                   className={`pr-card d-block ${view === "list" ? "pr-card-list" : ""}`}
                 >
                   <div className="pr-img">
@@ -329,11 +329,11 @@ export default function Products() {
                 <button type="button" className="pr-modal-close" aria-label="Close" onClick={() => setQuick(null)}>
                   <FaTimes />
                 </button>
-                <img src={quick.image} alt={quick.title} onError={onImgError} />
+                <img src={quick.img} alt={quick.title} onError={onImgError} />
                 <div className="p-3">
                   <h6>{quick.title}</h6>
                   <Price p={quick} />
-                  <Link to={`/product/${quick.id}`} className="pr-view d-inline-block mt-2">
+                  <Link to={`/sale-product/${quick.id}`} className="pr-view d-inline-block mt-2">
                     View product
                   </Link>
                 </div>

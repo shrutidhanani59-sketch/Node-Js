@@ -1,22 +1,27 @@
-import Header from "./component/Header"
-import Footer from "./component/Footer"
 
-import Home from "./pages/Home"
-import Collection from "./pages/Collection"
 
-import CollectionCard from "./pages/CollectionCard"
+import Header from "./component/Header";
+import Footer from "./component/Footer";
+
+import Home from "./pages/Home";
+import Collection from "./pages/Collection";
+import CollectionCard from "./pages/CollectionCard";
+import CollectionCardData from "./pages/CollectionCardData";
 import Account from "./pages/Account"
 import Blog from "./pages/Blog"
 import About from "./pages/About"
-import Catalog from "./pages/Catalog"
 import Sale from "./pages/Sale"
 import Addproduct from "../src/admin/pages/Addproduct"
 
-import { Route , Routes } from "react-router-dom"
+import Catalog from "./pages/Catalog";
+import CatalogData from "./pages/catalogData";
+import SaleData from "./pages/SaleData";
+import { Route , Routes } from "react-router-dom";
+
 
 function App() {
- 
-const product = {
+
+  const product = {
   "clothing-and-accessories": [
     { id: 1, title: "Men's Gecko Fleece Pullover",  price: 46,  image: "https://images.pexels.com/photos/14440412/pexels-photo-14440412.jpeg" },
     {  id: 2, title: "Women's Casual T-Shirt",  price: 25, image: "https://images.pexels.com/photos/14440412/pexels-photo-14440412.jpeg"},
@@ -176,30 +181,35 @@ const product = {
 };
 
 console.log(product);
-
-
   return (
-    <>
+   
+   <>
       <Header />
 
-     <Routes>
-  <Route path="/" element={<Home />} />
-  <Route path="/home" element={<Home />} />
+      <Routes>
 
-  <Route path="/collection" element={<Collection />} />
-  <Route path="/account" element={<Account />} />
-  <Route path="/blog" element={<Blog />} />
-  <Route path="/about-us" element={<About />} />
-  <Route path="/catalog" element={<Catalog />} />
-  <Route path="/sale" element={<Sale />} />
-  <Route path="/addproduct" element={<Addproduct />} />
+        <Route path="/" element={<Home />} />
+        <Route path="/Home" element={<Home />} />
+        <Route path="/blog" element={<Blog />} />
+        <Route path="/about-us" element={<About />} />
+        <Route path="/sale" element={<Sale />} />
+        <Route path="/account" element={<Account />} />
+        <Route path="/addproduct" element={<Addproduct />} />
+        <Route path="/collection" element={<Collection />} />
+        <Route path="/collection/:category" element={<CollectionCard data={product}/>} />
+        <Route path="/product/:id"  element={<CollectionCardData data={product} />} />
 
-  <Route  path="/collection/:category" element={<CollectionCard data={product} />} />
-</Routes>
+        <Route path="/catalog" element={<Catalog />} />
+        <Route  path="/catalog/product/:id"   element={<CatalogData />}  />
+        <Route  path="/sale-product/:id"   element={<SaleData />}  />
+        
+      </Routes>
 
       <Footer />
-    </>
-  )
+   
+   </>
+   
+  );
 }
 
-export default App
+export default App;
