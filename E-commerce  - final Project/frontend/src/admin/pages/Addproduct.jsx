@@ -1,6 +1,20 @@
+import { useState } from "react";
 import "../../component/ui/Addproduct.css";
+import { useEffect } from "react";
+import axios from "axios"
 
 function Addproduct() {
+  const [category , setCategory] = useState([]);
+  const API = "http://localhost:3000/category";
+
+  useEffect(()=>{
+    async function getdata(){
+     const response =  await axios.get(API);
+     setCategory(response.data.category);
+    }
+    getdata();
+  },[category])
+
   return (
     <div className="ap-page">
       <div className="ap-card">
@@ -55,8 +69,13 @@ function Addproduct() {
           <div className="ap-field">
             <label htmlFor="category">Category</label>
             <select id="category" name="category">
-              <option>Mobile</option>
-              <option>Laptop</option>
+            {
+              category.map((element , index)=>{
+                return(
+                  <option key={index} value={element.category}>{element.category}</option>
+                )
+              })
+            }
             </select>
           </div>
 
