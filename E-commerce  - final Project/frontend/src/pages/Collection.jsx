@@ -2,15 +2,17 @@
 import { Link } from "react-router-dom";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "../component/ui/collection.css";
+import { useEffect , useState } from "react";
+import axios from "axios"
 
 const FALLBACK = "https://placehold.co/500x500/f4f4f4/999999?text=No+Image";
 
 const categories = [
   {
-    title: "Clothing and Accessories",
-    slug: "clothing-and-accessories",
+    categoryname: "Clothing and Accessories",
+    discription: "clothing-and-accessories",
     count: 10,
-    img: "https://images.meesho.com/images/products/759034436/z05we_512.webp?width=512"
+    imgurl: "https://images.meesho.com/images/products/759034436/z05we_512.webp?width=512"
   },
   {
     title: "Computers and Printers",
@@ -87,19 +89,37 @@ const categories = [
 ];
 
 export default function Collection() {
+
+  const [collection , setCollection] = useState([]);
+    const API = "http://localhost:3000/allcategory";
+  
+    useEffect(()=>{
+      async function getdata(){
+       const response =  await axios.get(API);
+  
+       if(response.status ==200)
+       {
+        setCollection(response.data.category);
+       }else{
+        console.log();
+       }
+       
+      }
+      getdata();
+    },[])
   return (
     <div className="container py-4">
       <div className="row">
-        {categories.map(({ title, slug, count, img }) => (
-          <div className="col-6 col-md-4 col-lg-3 mb-4" key={slug}>
+        {categories.map(({categoryname, discription, count, imgurl }) => (
+          <div className="col-6 col-md-4 col-lg-3 mb-4" key={discription}>
             <Link
-              to={`/collection/${slug}`}
+              to={`/collection/${discription}`}
               className="category-card d-block text-decoration-none text-reset"
             >
               <div className="category-img-wrap">
                 <img
-                  src={img}
-                  alt={title}
+                  src={`${imgurl}`}
+                  alt={categoryname}
                   loading="lazy"
                   onError={(e) => {
                     e.currentTarget.onerror = null;
@@ -108,7 +128,7 @@ export default function Collection() {
                 />
               </div>
 
-              <h6 className="category-title">{title}</h6>
+              <h6 className="category-title">{categoryname}</h6>
               <small className="category-count">
                 {count} products
               </small>

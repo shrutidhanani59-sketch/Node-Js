@@ -60,20 +60,37 @@ const categotySchama = mongoose.Schema({
 const category = mongoose.model("category" , categotySchama);
 
 app.get("/category", async (req, res) => {
+   await category.create({
+    categoryname : "CFood and Gift Baskets",
+    imgurl : "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT7keAsDJd_baoDLjopp2fOlZuld44XN8CweBA8OD_PCld_N1303thGx1nV&s=10",
+    discription : "Food and Gift"
+   });
+
+   res.json({
+    msg : "add data"
+   })
+});
+
+
+app.get("/allcategory", async (req, res) => {
     try {
         const data = await category.find();
+
+        console.log("CATEGORY DATA:", data);
 
         res.status(200).json({
             category: data
         });
-    } catch (err) {
-        console.log("CATEGORY ERROR:", err.message);
+
+    } catch (error) {
+        console.log("ALL CATEGORY ERROR:", error);
 
         res.status(500).json({
-            msg: err.message
+            msg: error.message
         });
     }
 });
+
 
 
 

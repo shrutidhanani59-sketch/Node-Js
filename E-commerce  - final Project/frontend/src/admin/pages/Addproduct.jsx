@@ -5,15 +5,22 @@ import axios from "axios"
 
 function Addproduct() {
   const [category , setCategory] = useState([]);
-  const API = "http://localhost:3000/category";
+  const API = "http://localhost:3000/allcategory";
 
   useEffect(()=>{
     async function getdata(){
      const response =  await axios.get(API);
-     setCategory(response.data.category);
+
+     if(response.status ==200)
+     {
+      setCategory(response.data.category);
+     }else{
+      console.log();
+     }
+     
     }
     getdata();
-  },[category])
+  },[])
 
   return (
     <div className="ap-page">
@@ -72,7 +79,7 @@ function Addproduct() {
             {
               category.map((element , index)=>{
                 return(
-                  <option key={index} value={element.category}>{element.category}</option>
+                  <option key={index} value={element.categoryname}>{element.categoryname}</option>
                 )
               })
             }
