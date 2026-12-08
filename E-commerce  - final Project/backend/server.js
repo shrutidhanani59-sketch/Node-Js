@@ -63,9 +63,9 @@ const category = mongoose.model("category" , categotySchama);
 
 app.get("/category", async (req, res) => {
    await category.create({
-    categoryname : "Home And Decore",
-    imgurl : "https://static.athome.com/image/upload/f_auto/q_auto,fl_progressive:steep/v1785516680/webcontent/2026/Edit/lp/FY27_WK27-30_TheEditLP_FormaTerra-M.png",
-    discription : "Home And Decore"
+    categoryname : "Sport And Fitness",
+    imgurl : "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRCS_Ob_pC8cC-Gt9LUEUaPRKp5wMbRlbMieV7TihDsmci_5LZUjVXZYsk&s=10",
+    discription : "Sport And Fitness"
    });
 
    res.json({
