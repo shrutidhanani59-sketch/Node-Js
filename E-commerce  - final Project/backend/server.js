@@ -6,6 +6,8 @@ import dns from "node:dns";
 import { type } from "node:os";
 import cors from "cors"
 
+
+
 env.config();
 dns.setServers(["8.8.8.8", "8.8.4.4"]);
 const app = express();
@@ -61,9 +63,9 @@ const category = mongoose.model("category" , categotySchama);
 
 app.get("/category", async (req, res) => {
    await category.create({
-    categoryname : "CFood and Gift Baskets",
-    imgurl : "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT7keAsDJd_baoDLjopp2fOlZuld44XN8CweBA8OD_PCld_N1303thGx1nV&s=10",
-    discription : "Food and Gift"
+    categoryname : "Home And Decore",
+    imgurl : "https://static.athome.com/image/upload/f_auto/q_auto,fl_progressive:steep/v1785516680/webcontent/2026/Edit/lp/FY27_WK27-30_TheEditLP_FormaTerra-M.png",
+    discription : "Home And Decore"
    });
 
    res.json({
@@ -90,9 +92,48 @@ app.get("/allcategory", async (req, res) => {
         });
     }
 });
+// ========================================================================================================
+
+const productSchama = mongoose.Schema({
+    productName :{
+         type : String,
+        require : true
+    },
+    stock :{
+         type : Number,
+        require : true
+    },
+    price :{
+         type : Number,
+        require : true
+    },
+    imgurl :{
+         type : String,
+        require : true
+    },
+    category :{
+         type : mongoose.Schema.Types.ObjectId,
+        ref : "category"
+    }
+}, {timestamp : true})
+
+const product = mongoose.model("product" , productSchama);
 
 
+app.post("/addproduct" , async(req , res)=>{
+    const product = await category.findone({categoryname: req.body.category});
+    console.log(req.body);
+    res.status(201).json({
+        msg : "category not exit"
+    })
 
+    const productdata = await product.create(req.body);
+    res.status(200).json({
+        msg : "category add",
+        product : productdata
+    })
+    
+})
 
 
 

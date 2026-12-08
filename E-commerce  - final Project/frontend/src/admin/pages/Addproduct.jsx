@@ -5,6 +5,12 @@ import axios from "axios"
 
 function Addproduct() {
   const [category , setCategory] = useState([]);
+
+  const [productName , setProductName] = useState();
+  const [Stock , setStock] = useState();
+  const [Price , setPrice] = useState();
+  const [imgurl , setimgurl] = useState();
+
   const API = "http://localhost:3000/allcategory";
 
   useEffect(()=>{
@@ -36,7 +42,8 @@ function Addproduct() {
               type="text"
               name="productName"
               placeholder="e.g. iPhone 15"
-            />
+              onClick={(e)=>setProductName(e.target.value)}
+              />
           </div>
 
           <div className="ap-row">
@@ -48,6 +55,7 @@ function Addproduct() {
                 name="stock"
                 min="0"
                 placeholder="e.g. 25"
+                 onClick={(e)=>setStock(e.target.value)}
               />
             </div>
 
@@ -59,6 +67,7 @@ function Addproduct() {
                 name="price"
                 min="0"
                 placeholder="e.g. 49999"
+                 onClick={(e)=>setPrice(e.target.value)}
               />
             </div>
           </div>
@@ -70,6 +79,7 @@ function Addproduct() {
               type="text"
               name="image"
               placeholder="https://example.com/image.jpg"
+               onClick={(e)=>setimgurl(e.target.value)}
             />
           </div>
 
@@ -79,7 +89,7 @@ function Addproduct() {
             {
               category.map((element , index)=>{
                 return(
-                  <option key={index} value={element.categoryname}>{element.categoryname}</option>
+                  <option key={index} value={element._id}>{element.categoryname}</option>
                 )
               })
             }
