@@ -120,20 +120,16 @@ const productSchama = mongoose.Schema({
 const product = mongoose.model("product" , productSchama);
 
 
-app.post("/addproduct" , async(req , res)=>{
-    const product = await category.findone({categoryname: req.body.category});
-    console.log(req.body);
-    res.status(201).json({
-        msg : "category not exit"
-    })
+app.post("/addproduct", async (req, res) => {
+    const productdata = await product.create(data);
 
-    const productdata = await product.create(req.body);
-    res.status(200).json({
-        msg : "category add",
-        product : productdata
-    })
-    
-})
+    res.status(201).json({
+      msg: "Product Added Successfully",
+      product: productdata,
+    });
+
+  } 
+);
 
 
 

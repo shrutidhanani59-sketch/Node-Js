@@ -4,37 +4,66 @@ import { useEffect } from "react";
 import axios from "axios"
 
 function Addproduct() {
-  const [category , setCategory] = useState([]);
+  const [category, setCategory] = useState([]);
+  const [selectedCategory, setSelectedCategory] = useState("");
 
-  const [productName , setProductName] = useState();
-  const [Stock , setStock] = useState();
-  const [Price , setPrice] = useState();
-  const [imgurl , setimgurl] = useState();
+  const [productName, setProductName] = useState("");
+  const [Stock, setStock] = useState();
+  const [Price, setPrice] = useState();
+  const [imgurl, setimgurl] = useState();
 
   const API = "http://localhost:3000/allcategory";
+  const API2 = "http://localhost:3000/addproduct"
 
-  useEffect(()=>{
-    async function getdata(){
-     const response =  await axios.get(API);
+  useEffect(() => {
+    async function getdata() {
+      const response = await axios.get(API);
 
-     if(response.status ==200)
-     {
-      setCategory(response.data.category);
-     }else{
-      console.log();
-     }
-     
+      if (response.status == 200) {
+        setCategory(response.data.category);
+      } else {
+        console.log();
+      }
+
     }
     getdata();
-  },[])
+  }, [])
 
+const handelsubmit = async (e) => {
+  e.preventDefault();
+
+  const productData = {
+    productName: productName,
+    stock: Number(Stock),
+    price: Number(Price),
+    imgurl: imgurl,
+    category: selectedCategory,
+  };
+
+  try {
+    const response = await axios.post(API2, productData);
+
+    console.log("Added Product:", response.data);
+    alert("Product Added Successfully!");
+
+    // Form clear
+    setProductName("");
+    setStock("");
+    setPrice("");
+    setimgurl("");
+    setSelectedCategory("");
+
+  } catch (error) {
+    console.log("Error:", error.response?.data || error.message);
+  }
+};
   return (
     <div className="ap-page">
       <div className="ap-card">
         <h1 className="ap-title">Add Product</h1>
         <p className="ap-subtitle">Fill in the details below to add a new product.</p>
 
-        <form className="ap-form">
+        <form className="ap-form" onSubmit={handelsubmit}>
           <div className="ap-field">
             <label htmlFor="productName">Product Name</label>
             <input
@@ -42,8 +71,8 @@ function Addproduct() {
               type="text"
               name="productName"
               placeholder="e.g. iPhone 15"
-              onClick={(e)=>setProductName(e.target.value)}
-              />
+              onChange={(e) => setProductName(e.target.value)}
+            />
           </div>
 
           <div className="ap-row">
@@ -55,7 +84,7 @@ function Addproduct() {
                 name="stock"
                 min="0"
                 placeholder="e.g. 25"
-                 onClick={(e)=>setStock(e.target.value)}
+                onChange={(e) => setStock(e.target.value)}
               />
             </div>
 
@@ -67,7 +96,7 @@ function Addproduct() {
                 name="price"
                 min="0"
                 placeholder="e.g. 49999"
-                 onClick={(e)=>setPrice(e.target.value)}
+                onChange={(e) => setPrice(e.target.value)}
               />
             </div>
           </div>
@@ -79,20 +108,27 @@ function Addproduct() {
               type="text"
               name="image"
               placeholder="https://example.com/image.jpg"
-               onClick={(e)=>setimgurl(e.target.value)}
+              onChange={(e) => setimgurl(e.target.value)}
             />
           </div>
 
           <div className="ap-field">
             <label htmlFor="category">Category</label>
-            <select id="category" name="category">
-            {
-              category.map((element , index)=>{
-                return(
-                  <option key={index} value={element._id}>{element.categoryname}</option>
-                )
-              })
-            }
+
+            <select
+              id="category"
+              name="category"
+              value={selectedCategory}
+              onChange={(e) => setSelectedCategory(e.target.value)}
+              required
+            >
+              <option value="">Select Category</option>
+
+              {category.map((element) => (
+                <option key={element._id} value={element._id}>
+                  {element.categoryname}
+                </option>
+              ))}
             </select>
           </div>
 
