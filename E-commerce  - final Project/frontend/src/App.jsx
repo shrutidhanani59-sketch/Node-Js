@@ -20,7 +20,7 @@ import { Route , Routes } from "react-router-dom";
 
 
 function App() {
-
+  
   const product = {
   "clothing-and-accessories": [
     { id: 1, title: "Men's Gecko Fleece Pullover",  price: 46,  image: "https://images.pexels.com/photos/14440412/pexels-photo-14440412.jpeg" },
@@ -196,8 +196,8 @@ console.log(product);
         <Route path="/account" element={<Account />} />
         <Route path="/addproduct" element={<Addproduct />} />
         <Route path="/collection" element={<Collection />} />
-        <Route path="/collection/:category" element={<CollectionCard data={product}/>} />
-        <Route path="/product/:id"  element={<CollectionCardData data={product} />} />
+        <Route path="/collection/:category" element={<CollectionCard alldata={product}/>} />
+        <Route path="/product/:id"  element={<CollectionCardData alldata={product} />} />
 
         <Route path="/catalog" element={<Catalog />} />
         <Route  path="/catalog/product/:id"   element={<CatalogData />}  />

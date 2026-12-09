@@ -8,9 +8,9 @@ function Addproduct() {
   const [selectedCategory, setSelectedCategory] = useState("");
 
   const [productName, setProductName] = useState("");
-  const [Stock, setStock] = useState();
-  const [Price, setPrice] = useState();
-  const [imgurl, setimgurl] = useState();
+  const [Stock, setStock] = useState("");
+  const [Price, setPrice] = useState("");
+  const [imgurl, setimgurl] = useState("");
 
   const API = "http://localhost:3000/allcategory";
   const API2 = "http://localhost:3000/addproduct"
@@ -30,7 +30,7 @@ function Addproduct() {
   }, [])
 
 const handelsubmit = async (e) => {
-  e.preventDefault();
+  
 
   const productData = {
     productName: productName,
@@ -43,7 +43,7 @@ const handelsubmit = async (e) => {
   try {
     const response = await axios.post(API2, productData);
 
-    console.log("Added Product:", response.data);
+    // console.log("Added Product:", response.data);
     alert("Product Added Successfully!");
 
     // Form clear

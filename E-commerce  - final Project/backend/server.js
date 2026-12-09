@@ -120,7 +120,13 @@ const productSchama = mongoose.Schema({
 const product = mongoose.model("product" , productSchama);
 
 
+
 app.post("/addproduct", async (req, res) => {
+ 
+    const data = req.body;
+
+    // console.log("PRODUCT DATA:", data);
+
     const productdata = await product.create(data);
 
     res.status(201).json({
@@ -129,8 +135,17 @@ app.post("/addproduct", async (req, res) => {
     });
 
   } 
+  
 );
 
+app.get("/getproduct" , async(req , res)=>{
+    const getproduct = await product.find().populate("category");
+
+    res.json({
+        msg : "Get Product",
+        getproduct : getproduct
+    })
+});
 
 
 // =========================================================================================================

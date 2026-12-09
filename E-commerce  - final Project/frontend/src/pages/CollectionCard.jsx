@@ -2,9 +2,45 @@ import { useMemo, useState, useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 
 import "../component/ui/collection.css";
+import axios from "axios";
 
 const FALLBACK =
   "https://placehold.co/500x500/f4f4f4/999999?text=No+Image";
+
+// const [data , setdata] = useState([]);
+//      const Allproduct = () => {
+  
+//   const [product, setProduct] = useState();
+
+//   const API = "http://localhost:3000/getproduct";
+
+//   useEffect(() => {
+//     async function getdata() {
+//       try {
+//         const response = await axios.get(API);
+
+//         if (response.status === 200) {
+//           setProduct(response.data.getproduct);
+//         }
+//       } catch (error) {
+//         console.log("Product Error:", error);
+//       }
+//     }
+
+//     getdata();
+//   }, []);
+// }
+// Allproduct();
+
+// const handelogic = ()=>{
+//   const filterdata = alldata.filter((product)=>{
+//     return product.category.categoryname = title;
+//   });
+
+// setdata(filterdata)
+// }
+
+// handelogic();
 
 const CATEGORIES = [
   { title: "Clothing and Accessories", slug: "clothing-and-accessories" },
@@ -58,21 +94,25 @@ function ProductCard({ p, list }) {
     >
       <Link
         to={`/product/${p.id}`}
-        className={`cp-product d-block text-decoration-none text-reset ${
-          list ? "cp-product-list" : ""
-        }`}
+        className={`cp-product d-block text-decoration-none text-reset ${list ? "cp-product-list" : ""
+          }`}
       >
-        <div className="cp-product-img">
-          <img
-            src={p.image || FALLBACK}
-            alt={p.title}
-            loading="lazy"
-            onError={(e) => {
-              e.currentTarget.onerror = null;
-              e.currentTarget.src = FALLBACK;
-            }}
-          />
-        </div>
+       <div className="cp-banner mt-5">
+  <img
+    src="https://placehold.co/500x500/f4f4f4/999999?text=New+Collection"
+    alt="New collection"
+    onError={(e) => {
+      e.currentTarget.onerror = null;
+      e.currentTarget.src = FALLBACK;
+    }}
+  />
+
+  <span>
+    NEW COLLECTION
+    <br />
+    OF FASHION CLOTHES
+  </span>
+</div>
 
         <div className="cp-product-info">
           <div className="cp-product-name">{p.title}</div>
@@ -195,9 +235,8 @@ export default function CollectionCard({ data }) {
                 type="button"
                 aria-label={c.name}
                 title={c.name}
-                className={`cp-swatch ${
-                  color === c.name ? "on" : ""
-                }`}
+                className={`cp-swatch ${color === c.name ? "on" : ""
+                  }`}
                 style={{ background: c.hex }}
                 onClick={() =>
                   setColor(color === c.name ? null : c.name)
@@ -265,9 +304,8 @@ export default function CollectionCard({ data }) {
             <div className="d-flex align-items-center gap-2 flex-wrap">
               <button
                 type="button"
-                className={`cp-view-btn ${
-                  view === "grid" ? "on" : ""
-                }`}
+                className={`cp-view-btn ${view === "grid" ? "on" : ""
+                  }`}
                 onClick={() => setView("grid")}
                 aria-label="Grid view"
               >
@@ -276,9 +314,8 @@ export default function CollectionCard({ data }) {
 
               <button
                 type="button"
-                className={`cp-view-btn ${
-                  view === "list" ? "on" : ""
-                }`}
+                className={`cp-view-btn ${view === "list" ? "on" : ""
+                  }`}
                 onClick={() => setView("list")}
                 aria-label="List view"
               >
