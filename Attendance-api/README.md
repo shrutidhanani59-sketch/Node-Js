@@ -70,5 +70,11 @@ attendance-api/
 ### Faculty Register
 ![Register](./images/img1.png)
 
+### Faculty Login
+![Login](./images/img2.png)
+
+### Profile API
+![Profile](./images/img3.png)
+
 
 
