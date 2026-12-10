@@ -76,5 +76,9 @@ attendance-api/
 ### Profile API
 ![Profile](./images/img3.png)
 
+### Attendance API
+![Profile](./images/img4.png)
 
 
+### Today Attendance API
+![Profile](./images/img5.png)
