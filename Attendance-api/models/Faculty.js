@@ -16,6 +16,11 @@ const facultySchema = mongoose.Schema({
     password: {
         type: String,
         required: true
+    },
+
+    confirm: {
+        type: String,
+        required: true
     }
 }, { timestamps: true });
 
