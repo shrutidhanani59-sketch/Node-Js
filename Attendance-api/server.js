@@ -5,6 +5,8 @@ import Faculty from "./models/Faculty.js";
 import dns from "node:dns";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
+import auth from "./middleware/auth.js";
+import Attendance from "./models/Attendance.js";
 
 
 
@@ -64,7 +66,11 @@ app.post("/login", async (req, res) => {
     if (exitfaculties) {
         const islogin = await bcrypt.compare(req.body.password, exitfaculties.password);
         if (islogin) {
-            const token = jwt.sign( {email: exitfaculties.email }, process.env.JWT_KEY, { expiresIn: "1h" });
+        const token = jwt.sign(
+    { email: exitfaculties.email },
+    process.env.JWT_KEY,
+    { expiresIn: "1h" }
+);
 
             res.json({
                 msg: "Login Successfully",
@@ -83,12 +89,18 @@ app.post("/login", async (req, res) => {
 
 })
 
-app.get("/profile" ,auth, async(req , res)=>{
+app.get("/profile" ,auth, (req , res)=>{
      res.json({
-            msg: "ok"
+            msg: "Profile Access Successfully",
+            user: req.user
         })
 })
 
+app.post("/attendance" ,(req ,res)=>{
+    res.json({
+        msg : "Attendance done",
+    })
+} )
 app.listen(process.env.PORT, () => {
     console.log("Server Running");
 

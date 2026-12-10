@@ -1,16 +1,30 @@
-function auth(req , res , next){
-    const token = req.headers.authorization;
-    if(!token){
-        res.json({
-            msg : "token is Required"
-        })
+import jwt from "jsonwebtoken";
+
+function auth(req, res, next) {
+    const authHeader = req.headers.authorization;
+
+    if (!authHeader) {
+        return res.json({
+            msg: "Token is Required"
+        });
     }
 
-    try{
+    const token = authHeader.split(" ")[1];
 
-    }catch(error){
+    try {
+        const verifytoken = jwt.verify(
+            token,
+            process.env.JWT_KEY
+        );
+
+        req.user = verifytoken;
+        next();
+
+    } catch (error) {
+        return res.json({
+            msg: "Invalid Token",
         
+        });
     }
-next();
 }
 export default auth;
