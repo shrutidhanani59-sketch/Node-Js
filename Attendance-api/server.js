@@ -96,11 +96,79 @@ app.get("/profile" ,auth, (req , res)=>{
         })
 })
 
-app.post("/attendance" ,(req ,res)=>{
-    res.json({
-        msg : "Attendance done",
-    })
-} )
+app.post("/attendance", auth, async (req, res) => {
+    try {
+        const faculty = await Faculty.findOne({
+            email: req.user.email
+        });
+
+        if (!faculty) {
+            return res.json({
+                msg: "Faculty Not Found"
+            });
+        }
+
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+
+        const attendance = await Attendance.create({
+            faculty: faculty._id,
+            date: today,
+            status: req.body.status || "Present"
+        });
+
+        res.json({
+            msg: "Attendance Mark Successfully",
+            data: attendance
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            msg: error.message
+        });
+    }
+});
+
+// GET TODAY ATTENDANCE API
+app.get("/attendance/today", auth, async (req, res) => {
+    try {
+        const faculty = await Faculty.findOne({
+            email: req.user.email
+        });
+
+        if (!faculty) {
+            return res.json({
+                msg: "Faculty Not Found"
+            });
+        }
+
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+
+        const tomorrow = new Date(today);
+        tomorrow.setDate(tomorrow.getDate() + 1);
+
+        const attendance = await Attendance.find({
+            faculty: faculty._id,
+            date: {
+                $gte: today,
+                $lt: tomorrow
+            }
+        });
+
+        res.json({
+            msg: "Today Attendance Successfully",
+            data: attendance
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            msg: error.message
+        });
+    }
+});
+
+
 app.listen(process.env.PORT, () => {
     console.log("Server Running");
 
