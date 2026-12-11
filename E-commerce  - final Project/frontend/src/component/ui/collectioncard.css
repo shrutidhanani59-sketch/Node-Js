@@ -1,3 +1,4 @@
+
 :root {
   --accent: #6db8f2;
   --accent-dark: #4aa3e6;
@@ -13,13 +14,108 @@ body {
   background: #fff;
 }
 
+/* ---------------- Product Collection ---------------- */
+
 .product-page {
-  padding-top: 24px;
-  padding-bottom: 48px;
-  max-width: 1200px;
+  padding: 35px 20px 60px;
+  max-width: 1400px;
+  margin: auto;
 }
 
-/* ---------------------------- Gallery ---------------------------- */
+.product-page h2 {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 35px;
+  text-transform: capitalize;
+}
+
+/* ---------------- Product Cards ---------------- */
+
+.product-card {
+  height: 100%;
+  border: 1px solid #eaeaea;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.10);
+  border-color: var(--accent);
+}
+
+/* Product Image */
+
+.product-card .product-image {
+  width: 100%;
+  height: 330px;
+  object-fit: contain;
+  padding: 15px;
+  background: #fafafa;
+  transition: transform 0.3s ease;
+}
+
+.product-card:hover .product-image {
+  transform: scale(1.04);
+}
+
+/* Product Details */
+
+.product-card .card-body {
+  padding: 22px;
+}
+
+.product-card .card-title {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--text);
+  margin-bottom: 15px;
+  min-height: 50px;
+}
+
+.product-card .card-text {
+  font-size: 15px;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.product-card .price {
+  font-size: 22px;
+  font-weight: 800;
+  color: #111;
+}
+
+.product-card .stock {
+  font-size: 14px;
+  color: var(--stock);
+  font-weight: 600;
+}
+
+/* Add to Cart Button */
+
+.btn-add-cart {
+  width: 100%;
+  background: var(--accent);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 5px;
+  margin-top: 12px;
+  transition: 0.3s;
+}
+
+.btn-add-cart:hover {
+  background: var(--accent-dark);
+  color: #fff;
+}
+
+/* ---------------- Gallery ---------------- */
+
 .gallery {
   gap: 24px;
 }
@@ -70,7 +166,6 @@ body {
   align-items: center;
   justify-content: center;
   padding: 0;
-  transition: background 0.2s;
 }
 
 .thumb-arrow:hover:not(:disabled) {
@@ -96,18 +191,19 @@ body {
   object-fit: contain;
 }
 
-/* ---------------------------- Info ---------------------------- */
+/* ---------------- Product Info ---------------- */
+
 .product-title {
-  font-size: 15px;
+  font-size: 20px;
   font-weight: 800;
-  letter-spacing: 3px;
+  letter-spacing: 2px;
   text-transform: uppercase;
-  margin-bottom: 14px;
+  margin-bottom: 18px;
 }
 
 .meta {
-  font-size: 11px;
-  margin-bottom: 14px;
+  font-size: 13px;
+  margin-bottom: 18px;
 }
 
 .meta li {
@@ -130,16 +226,11 @@ body {
 
 .price-row {
   gap: 8px;
-  margin-bottom: 16px;
-}
-
-.price {
-  font-size: 22px;
-  font-weight: 800;
+  margin-bottom: 20px;
 }
 
 .qty-label {
-  font-size: 10px;
+  font-size: 12px;
   color: var(--muted);
   margin-left: 4px;
 }
@@ -156,11 +247,11 @@ body {
 }
 
 .qty input {
-  width: 26px;
+  width: 35px;
   border: 0;
   border-bottom: 1px solid #ddd;
   text-align: center;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   color: #0a58ca;
   outline: none;
@@ -172,27 +263,10 @@ body {
   margin-bottom: 22px;
 }
 
-.btn-add-cart {
-  background: var(--accent);
-  color: #fff;
-  font-weight: 700;
-  font-size: 14px;
-  letter-spacing: 0.3px;
-  padding: 10px 14px;
-  border-radius: 0;
-  border: 0;
-}
-
-.btn-add-cart:hover,
-.btn-add-cart:focus {
-  background: var(--accent-dark);
-  color: #fff;
-}
-
 .btn-wishlist {
   border: 0;
   background: transparent;
-  font-size: 10px;
+  font-size: 12px;
   color: var(--text);
   display: inline-flex;
   align-items: center;
@@ -209,8 +283,8 @@ body {
 }
 
 .socials a {
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   background: var(--accent);
   color: #fff;
@@ -224,7 +298,8 @@ body {
   background: var(--accent-dark);
 }
 
-/* ---------------------------- Tabs ---------------------------- */
+/* ---------------- Tabs ---------------- */
+
 .product-tabs {
   margin-top: 40px;
 }
@@ -237,10 +312,9 @@ body {
 .tab-btn {
   border: 0;
   background: transparent;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.3px;
-  padding: 7px 24px;
+  padding: 10px 24px;
   color: var(--text);
 }
 
@@ -255,7 +329,7 @@ body {
 }
 
 .description h2 {
-  font-size: 18px;
+  font-size: 22px;
   font-weight: 400;
   margin: 22px 0 10px;
   line-height: 1.25;
@@ -267,8 +341,8 @@ body {
 
 .description p,
 .description li {
-  font-size: 10.5px;
-  line-height: 1.6;
+  font-size: 13px;
+  line-height: 1.7;
   margin-bottom: 8px;
 }
 
@@ -283,36 +357,66 @@ body {
 }
 
 .description blockquote {
-  font-size: 12px;
+  font-size: 14px;
   margin: 14px 0;
   padding: 4px 0 4px 14px;
   border-left: 2px solid #e5e5e5;
 }
 
-/* ---------------------------- Responsive ---------------------------- */
+/* ---------------- Responsive ---------------- */
+
 @media (max-width: 991.98px) {
+  .product-page {
+    padding: 25px 15px;
+  }
+
+  .product-card .product-image {
+    height: 280px;
+  }
+
   .thumbs {
     width: 110px;
   }
+
   .thumb {
     height: 110px;
   }
 }
 
 @media (max-width: 575.98px) {
+  .product-page h2 {
+    font-size: 23px;
+  }
+
+  .product-card .product-image {
+    height: 240px;
+  }
+
+  .product-card .card-body {
+    padding: 15px;
+  }
+
+  .product-card .card-title {
+    font-size: 15px;
+  }
+
   .gallery {
     flex-direction: column-reverse;
   }
+
   .thumbs {
     width: 100%;
     flex-direction: row !important;
   }
+
   .thumb-list {
     flex-direction: row;
   }
+
   .thumb {
     height: 90px;
   }
+
   .thumb-arrow {
     transform: rotate(-90deg);
   }
