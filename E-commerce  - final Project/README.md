@@ -87,3 +87,21 @@ E-Commerce/
 
 
 ![Register](./frontend/public/img1.png)
+
+![Register](./frontend/public/img2.png)
+
+![Register](./frontend/public/img3.png)
+
+![Register](./frontend/public/img4.png)
+
+![Register](./frontend/public/img5.png)
+
+![Register](./frontend/public/img6.png)
+
+![Register](./frontend/public/img7.png)
+
+![Register](./frontend/public/img8.png)
+
+![Register](./frontend/public/img10.png)
+
+![Register](./frontend/public/img11.png)
