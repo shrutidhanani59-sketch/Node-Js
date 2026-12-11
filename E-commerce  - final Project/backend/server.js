@@ -22,22 +22,40 @@ mongoose.connect(process.env.MONGODB_URI).then(()=>{
     
 });
 
-// const adminSchema = mongoose.Schema({
-//     username : {
-//         required : true,
-//         type : String,
-//         unique : true
-//     },
-//     email : {
-//         required : true,
-//         type : String,
-//     },
-//     password : {
-//         required : true,
-//         type : String,
-//         unique : true
-//     }
-// });
+const adminSchema = mongoose.Schema({
+    username : {
+        required : true,
+        type : String,
+        unique : true
+    },
+    email : {
+        required : true,
+        type : String,
+    },
+    password : {
+        required : true,
+        type : String,
+        unique : true
+    }
+});
+const user = {
+    username : "shrutidhanani",
+    email : "shrutidhanani59@gmail.com",
+    password : "1234"
+}
+const admin = mongoose.model("admin" , adminSchema);
+
+app.get("/admin" , async(req , res)=>{
+    const hashpassword = await bcrypt.hash(user.password , 10);
+
+    await admin.create({
+        ...user,
+        password:hashpassword
+    });
+
+    console.log("connect");
+    
+})
 
 // =========================================================================================================
 
@@ -277,24 +295,7 @@ app.get("/addsale", async (req, res) => {
     }
 });
 
-// const user = {
-//     username : "shruti",
-//     email : "shrutidhanani59@gmail.com",
-//     password : "1234"
-// }
-// const admin = mongoose.model("admin" , adminSchema);
 
-// app.get("/admin" , async(req , res)=>{
-//     const hashpassword = await bcrypt.hash(user.password , 10);
-
-//     await admin.create({
-//         ...user,
-//         password:hashpassword
-//     });
-
-//     console.log("connect");
-    
-// })
 
 
 

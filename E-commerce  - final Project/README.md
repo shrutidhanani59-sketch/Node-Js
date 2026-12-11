@@ -104,4 +104,6 @@ E-Commerce/
 
 ![Register](./frontend/public/img10.png)
 
-![Register](./frontend/public/img11.png)
+## Video
+
+https://drive.google.com/file/d/1xkQKLy--Gr31e3Djf14BAvsSMnQJOqDc/view?usp=sharing
