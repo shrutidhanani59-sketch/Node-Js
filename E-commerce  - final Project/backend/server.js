@@ -149,6 +149,133 @@ app.get("/getproduct" , async(req , res)=>{
 
 
 // =========================================================================================================
+const catalogSchama = mongoose.Schema({
+    productName: {
+        type: String,
+        required: true
+    },
+    stock: {
+        type: Number,
+        required: true
+    },
+    price: {
+        type: Number,
+        required: true
+    },
+    imgurl: {
+        type: String,
+        required: true
+    }
+}, { timestamps: true });
+
+const Catalog = mongoose.model("catalog", catalogSchama);
+
+
+// Server માંથી Direct Data Insert
+app.get("/insertcatalog", async (req, res) => {
+    try {
+        const data = await Catalog.create({
+           productName: "Portable Bluetooth Speaker",
+        stock: 14,
+        price: 2299,
+        imgurl: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=500"
+        });
+
+        res.json({
+            msg: "Data Insert Successfully",
+            data: data
+        });
+    } catch (error) {
+        res.status(500).json({
+            msg: "Data Insert Failed",
+            error: error.message
+        });
+    }
+});
+// GET All Catalog Data
+app.get("/addcatalog", async (req, res) => {
+    try {
+        const data = await Catalog.find();
+
+        res.json({
+            msg: "Catalog Data Successfully",
+            data: data
+        });
+    } catch (error) {
+        res.status(500).json({
+            msg: "Data Fetch Failed",
+            error: error.message
+        });
+    }
+});
+
+
+// =========================================================================================================
+
+
+const saleSchama = mongoose.Schema({
+    productName: {
+        type: String,
+        required: true
+    },
+    stock: {
+        type: Number,
+        required: true
+    },
+    price: {
+        type: Number,
+        required: true
+    },
+    imgurl: {
+        type: String,
+        required: true
+    }
+}, { timestamps: true });
+
+const Sale = mongoose.model("sale", saleSchama);
+
+
+// INSERT SALE DATA
+app.get("/insertsale", async (req, res) => {
+    try {
+        const data = await Sale.create({
+               productName: "Modern Table Lamp",
+        stock: 25,
+        price: 1199,
+        imgurl: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=500"
+        });
+
+        res.json({
+            msg: "Sale Data Insert Successfully",
+            data: data
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            msg: "Sale Data Insert Failed",
+            error: error.message
+        });
+    }
+});
+
+
+// GET ALL SALE DATA
+app.get("/addsale", async (req, res) => {
+    try {
+        const data = await Sale.find();
+
+        res.json({
+            msg: "Sale Data Successfully",
+            data: data
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            msg: "Sale Data Fetch Failed",
+            error: error.message
+        });
+    }
+});
 
 // const user = {
 //     username : "shruti",
@@ -168,6 +295,7 @@ app.get("/getproduct" , async(req , res)=>{
 //     console.log("connect");
     
 // })
+
 
 
 app.listen(process.env.PORT , ()=>{
